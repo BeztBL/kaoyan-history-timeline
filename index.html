@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <title>考研政治·史纲时间轴｜中国近现代史纲要 1839—2026</title>
+    <meta
+      name="description"
+      content="按事件、日期或考研政治题号查考点。在时间导图中串联 164 个历史事件，查看 251 条历年题索引，建立自己的待复习清单。"
+    />
+    <meta property="og:title" content="考研政治·史纲时间轴" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="从一道考研真题出发，查事件、串联考点、标记待复习。无需登录。" />
+    <meta property="og:image" content="https://beztbl.github.io/kaoyan-history-timeline/assets/preview.png" />
+    <meta property="og:url" content="https://beztbl.github.io/kaoyan-history-timeline/" />
+    <link rel="icon" href="assets/seal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data/timeline.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <noscript>请启用 JavaScript 后查看时间轴。此页面无需登录。</noscript>
+    <header class="wrap mast">
+      <div>
+        <div class="kicker">
+          <b>中国近现代史纲要</b>
+          <i></i>
+          考点与历年题
+        </div>
+        <div class="heroTitle">
+          <span aria-hidden="true" class="seal">
+            <span>以</span>
+            <span>史</span>
+            <span>为</span>
+            <span>鉴</span>
+          </span>
+          <h1>考研政治<span class="titleDot">·</span>史纲时间轴</h1>
+          <span class="years">1839 — 2026</span>
+        </div>
+      </div>
+      <div class="rhs">
+        <div class="labels">
+          <span>
+            <strong>24</strong>
+            条专题线索
+          </span>
+          <span>
+            <strong>164</strong>
+            个事件
+          </span>
+          <span>
+            <strong>251</strong>
+            条考题索引
+          </span>
+          <span>
+            <strong>295</strong>
+            条考点
+          </span>
+        </div>
+        <div class="cap">
+          <span class="phoneNumbers">24 条线索 · 251 条考题索引</span>
+          <button class="help" id="sources">使用与来源</button>
+          <a
+            class="projectLink"
+            href="https://github.com/BeztBL/kaoyan-history-timeline"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub ↗
+          </a>
+          <span class="printOnly">标题旁数字为分项考点数，直考年份取后两位。优先、串联为本轮复习建议。</span>
+        </div>
+      </div>
+    </header>
+    <div class="toolbg">
+      <div class="wrap toolrow">
+        <nav class="toc" aria-label="跳到历史时期" id="toc"></nav>
+        <div class="tools">
+          <label class="field">
+            <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+              <circle cx="10.5" cy="10.5" r="7.2" />
+              <path d="M16 16l5 5" />
+            </svg>
+            <input
+              id="search"
+              type="search"
+              placeholder="搜事件、年份或题号"
+              autocomplete="off"
+              aria-label="搜事件、年份或题号"
+            />
+          </label>
+          <select class="chooser" id="path" aria-label="按专题线索查看">
+            <option value="">全部线索</option>
+          </select>
+          <select class="chooser" id="jump" aria-label="按分支快速跳转">
+            <option value="">跳转分支</option>
+          </select>
+          <div class="zoom" aria-label="缩放">
+            <button type="button" id="smaller" aria-label="缩小">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+            </button>
+            <button id="resetZoom" title="恢复原比例" aria-label="恢复原比例">100%</button>
+            <button type="button" id="larger" aria-label="放大">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap toolbottom">
+        <div class="vswitch" id="modes" role="group" aria-label="阅读方式">
+          <button data-mode="read">考点详解</button>
+          <button data-mode="map">时间导图</button>
+          <button data-mode="story">主线串讲</button>
+        </div>
+        <div class="hint">
+          <em aria-live="polite" id="count"></em>
+          <span id="guide"></span>
+          <button id="clear" hidden>清除筛选</button>
+        </div>
+        <div class="rightRow">
+          <select class="chooser" id="scope" aria-label="筛选事件范围">
+            <option value="all">全部事件</option>
+            <option value="forecast">专题自测</option>
+            <option value="exam">真题索引</option>
+            <option value="key">重点事件 · 60</option>
+            <option value="saved" id="savedOption">待复习 · 0</option>
+            <option value="site">站内事件 · 99</option>
+            <option value="org">原站时间轴 · 86</option>
+            <option value="new">补充事件 · 65</option>
+          </select>
+        </div>
+      </div>
+      <div id="progress"></div>
+    </div>
+    <main class="wrap">
+      <div id="mobileCount">
+        <span id="mcount" aria-live="polite"></span>
+        <button id="mclear" hidden>清除筛选</button>
+      </div>
+      <div class="spot" id="spot">
+        <button class="fast" data-fast="forecast">专题自测 · 16</button>
+        <button class="fast" data-fast="exam">真题索引 · 251</button>
+        <button class="fast" data-fast="key">重点事件 · 60</button>
+        <button class="fast" data-fast="saved" id="savedLink" hidden>待复习</button>
+        <i class="sep"></i>
+        <span class="quickLabel">直达</span>
+        <button data-spot="a31">长征胜利</button>
+        <button data-spot="43">抗战胜利</button>
+        <button data-spot="55">中共八大</button>
+        <button data-spot="l68">十五五</button>
+        <button id="resume" hidden></button>
+      </div>
+      <div id="listIntro">
+        试试搜索
+        <button data-query="2026第10题">2026 第 10 题</button>
+        或
+        <button data-query="遵义会议">遵义会议</button>，点 ☆ 标记复习。
+      </div>
+      <div class="filterPanel" id="examTools" hidden>
+        <div class="filterRow">
+          <select class="chooser" id="qyear" aria-label="考试年度">
+            <option value="">全部年度</option>
+            <option value="recent">近三年</option>
+          </select>
+          <select class="chooser" id="qtype" aria-label="题型">
+            <option value="">全部题型</option>
+            <option>单选</option>
+            <option>多选</option>
+            <option>分析</option>
+          </select>
+          <select class="chooser" id="qtie" aria-label="与事件的关系">
+            <option value="">全部关系</option>
+            <option value="direct">仅看直考</option>
+            <option value="other">仅看关联类</option>
+          </select>
+          <span id="qstatus" aria-live="polite"></span>
+        </div>
+        <p>
+          2009—2026
+          按考试年度标注，每题只列一次。直考指设问直接考查本节点。关联类含背景、材料、比较和跨期考查。题意与解析为复习笔记。
+        </p>
+      </div>
+      <div class="filterPanel" id="ftools" hidden>
+        <div class="filterRow">
+          <select class="chooser" id="tier" aria-label="复习优先级">
+            <option value="">全部建议</option>
+            <option value="1">优先 · 6 项</option>
+            <option value="2">串联 · 10 项</option>
+          </select>
+          <p>
+            16 道自拟题，先独立作答，再展开「核对答题思路」。深绿的 6 道用于重点复习，浅绿的 10
+            道串联相关事件。
+          </p>
+        </div>
+        <div id="ftags"></div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="routeIntro" hidden></div>
+      <div id="diagram" aria-label="中国近现代史事件思维导图"></div>
+      <div id="empty" hidden>没有匹配的事件，试试更短的关键词或清除筛选。</div>
+      <div id="end" aria-hidden="true"></div>
+      <footer>
+        <span class="screenOnly">据「魔盒半开 · 山河纪年」及公开史料整理。历年题仅列题意与复习笔记。</span>
+        <span class="printOnly">
+          据「魔盒半开 · 山河纪年」及公开资料整理。各专题的分项考点详见交互时间轴。节点间距不代表时长。
+        </span>
+        <span class="printOnly footSource">
+          <a href="https://mohe-kaoyan.pages.dev/kaoyan-review">mohe-kaoyan.pages.dev/kaoyan-review</a>
+          　·　A1
+        </span>
+        <div class="footlinks">
+          <button id="about">编排与核对资料</button>
+          <button id="print">打印完整导图</button>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+    <button id="up" aria-label="回到顶部" hidden>↑</button>
+    <dialog id="dialog" aria-labelledby="detailTitle">
+      <div class="modalnav">
+        <span id="crumb"></span>
+        <button type="button" id="close" aria-label="关闭详情">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6" /></svg>
+        </button>
+      </div>
+      <div id="detail" class="panel"></div>
+      <div class="bottomnav" id="seq">
+        <button id="prev"></button>
+        <button id="next"></button>
+      </div>
+    </dialog>
+  </body>
+</html>
